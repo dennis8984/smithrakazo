@@ -69,6 +69,28 @@ The iPhone/iPad App Store build is phase 7, after the desktop builds ship.
 **Done when:** a local unsigned build (`pnpm --filter @rakazo/desktop` package script) shows Smith
 everywhere, uses the new id, and never contacts `rakazo.com`.
 
+### Phase 2 progress (branch `feat/smith-desktop-identity`, 2026-12-26)
+
+| Item | State |
+|---|---|
+| 1. App id `ph.smith.desktop` (+ speech helper `ph.smith.desktop.speech`) | **Done** |
+| 2. Smith icons | **Blocked: needs artwork.** The only Smith icon on this Mac is `~/Desktop/smith-icon.png` at 120×120 px; app icons need a 1024×1024 master (Mac `.icon`/`.icns`, Windows `.ico`, DMG background) |
+| 3. Smith Cloud from `SMITH_CLOUD_URL` at build time; unset = setup screen, Cloud hidden | **Done**; URL still to be chosen |
+| 4. Rakazo text in the app | Desktop UI clean. Remaining `rakazo` strings are internal storage keys (`rakazo.composerDraft.` etc.), never shown; kept for upstream merges |
+| 5. Licence notice | **Done** (`NOTICE` opens with the Smith/Rakazo Apache 2.0 statement) |
+| 6. This computer on Windows / Intel Mac | Runs through **Docker Desktop**. Found: it pulled **upstream Rakazo images** (`ghcr.io/elie222/rakazo/app`, `/computer`) pinned to the app's version. **Done:** desktop defaults now `ghcr.io/dennis8984/smithrakazo/{app,computer}`, which `publish-server-image` builds from the same release tag. Those images don't exist until the first tagged release runs |
+| 7. Merge `smith/main` → `main` | To do, after review |
+
+New follow-up found while doing item 6 (not desktop-blocking): the **self-hosting** scripts still
+point at upstream: `install-images.sh` / `setup-server.sh` download from `elie222/rakazo`,
+`docker-compose.prod*.yml` default to upstream images, `packages/core/src/deployment/compose-update.ts`
+checks `elie222/rakazo` for updates, and Linux update signatures (`linux-update-signature.ts`) verify
+against upstream releases. Switch these when Smith publishes its own server images.
+
+Tests: the desktop suite had **29 failing tests on `smith/main` before this work** (translation
+catalogue and `rakazo://` deep-link tests broken by the November rebrand). This branch adds no new
+failures; touched areas pass (setup/auth/renderer 242, this-computer 341).
+
 ## Phase 3: Secrets (owner provides, agent sets with `gh secret set`, values never printed)
 
 Mac (repo secrets):
