@@ -74,7 +74,7 @@ everywhere, uses the new id, and never contacts `rakazo.com`.
 | Item | State |
 |---|---|
 | 1. App id `ph.smith.desktop` (+ speech helper `ph.smith.desktop.speech`) | **Done** |
-| 2. Smith icons | **Blocked: needs artwork.** The only Smith icon on this Mac is `~/Desktop/smith-icon.png` at 120×120 px; app icons need a 1024×1024 master (Mac `.icon`/`.icns`, Windows `.ico`, DMG background) |
+| 2. Smith icons | **Done** from the owner's logo (orange circuit brain, 2048 px, 2026-12-26): foreground extracted into `packages/ui-tokens/assets/Rakazo.icon/Assets/orange-bot.png` (file names kept for upstream merges), `export:brand` rerun (desktop `icon.png`/`icon.ico`, web + www favicons, mobile favicon/splash), `icon-macos.png` regenerated. DMG background has no Rakazo branding, kept. Not yet: Android adaptive/monochrome and notification icons (phase 7) |
 | 3. Smith Cloud from `SMITH_CLOUD_URL` at build time; unset = setup screen, Cloud hidden | **Done**; URL still to be chosen |
 | 4. Rakazo text in the app | Desktop UI clean. Remaining `rakazo` strings are internal storage keys (`rakazo.composerDraft.` etc.), never shown; kept for upstream merges |
 | 5. Licence notice | **Done** (`NOTICE` opens with the Smith/Rakazo Apache 2.0 statement) |
@@ -88,8 +88,8 @@ checks `elie222/rakazo` for updates, and Linux update signatures (`linux-update-
 against upstream releases. Switch these when Smith publishes its own server images.
 
 Tests: the desktop suite had **29 failing tests on `smith/main` before this work** (translation
-catalogue and `rakazo://` deep-link tests broken by the November rebrand). This branch adds no new
-failures; touched areas pass (setup/auth/renderer 242, this-computer 341).
+catalogue, `rakazo://` deep-link and Advanced-window bridge tests broken by the November rebrand).
+All fixed on this branch: desktop + ui-tokens **1132 passed, 1 skipped, 0 failed**.
 
 ## Phase 3: Secrets (owner provides, agent sets with `gh secret set`, values never printed)
 
@@ -169,6 +169,8 @@ first downloads even when signed; reputation builds with installs. Plan for it i
    is still to be chosen (no public Smith server exists yet; today's runtime is reachable
    only over Tailscale).
 4. App id: **`ph.smith.desktop`**.
+5. Smith Cloud address: **a smith.ph subdomain** (exact name and server still to set up). Until it
+   exists, builds leave `SMITH_CLOUD_URL` unset and the Cloud choice stays hidden.
 
 ## Order and rough timing
 
