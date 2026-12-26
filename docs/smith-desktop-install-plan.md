@@ -169,8 +169,12 @@ first downloads even when signed; reputation builds with installs. Plan for it i
    is still to be chosen (no public Smith server exists yet; today's runtime is reachable
    only over Tailscale).
 4. App id: **`ph.smith.desktop`**.
-5. Smith Cloud address: **a smith.ph subdomain** (exact name and server still to set up). Until it
-   exists, builds leave `SMITH_CLOUD_URL` unset and the Cloud choice stays hidden.
+5. Smith Cloud address: **`https://app.smith.ph`** (owner, 2026-12-26). The server isn't set up yet;
+   until it answers, builds leave `SMITH_CLOUD_URL` unset and the Cloud choice stays hidden. Once it
+   does, the release workflow sets `SMITH_CLOUD_URL=https://app.smith.ph` (and passkeys follow).
+6. Windows certificate vendor: not chosen yet. **Cloudflare can't be used**: its certificates are
+   TLS (website/domain) certificates; Windows Authenticode needs a code-signing certificate that a
+   CA issues after verifying the company (OV/EV), which Cloudflare doesn't sell.
 
 ## Order and rough timing
 
