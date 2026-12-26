@@ -1,4 +1,9 @@
 export const JA_MESSAGES: Record<string, string> = {
+  Advanced: "詳細",
+  "Organization HQ": "組織HQ",
+  "Tool Hub": "ツールハブ",
+  "Skills Hub": "スキルハブ",
+  "Open HQ in Browser": "HQをブラウザで開く",
   "About {name}": "{name}について",
   "Check for Updates…": "アップデートを確認…",
   "Computer Access…": "コンピュータへのアクセス…",

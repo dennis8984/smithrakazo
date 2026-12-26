@@ -1,4 +1,9 @@
 export const PT_BR_MESSAGES: Record<string, string> = {
+  Advanced: "Avançado",
+  "Organization HQ": "Sede da organização",
+  "Tool Hub": "Central de ferramentas",
+  "Skills Hub": "Central de habilidades",
+  "Open HQ in Browser": "Abrir a sede no navegador",
   "About {name}": "Sobre o {name}",
   "Check for Updates…": "Buscar Atualizações…",
   "Computer Access…": "Acesso ao Computador…",

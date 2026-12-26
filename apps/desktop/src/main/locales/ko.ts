@@ -1,4 +1,9 @@
 export const KO_MESSAGES: Record<string, string> = {
+  Advanced: "고급",
+  "Organization HQ": "조직 HQ",
+  "Tool Hub": "도구 허브",
+  "Skills Hub": "스킬 허브",
+  "Open HQ in Browser": "브라우저에서 HQ 열기",
   "About {name}": "{name}에 관하여",
   "Check for Updates…": "업데이트 확인…",
   "Computer Access…": "컴퓨터 접근…",

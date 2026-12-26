@@ -1,4 +1,9 @@
 export const ZH_CN_MESSAGES: Record<string, string> = {
+  Advanced: "高级",
+  "Organization HQ": "组织总部",
+  "Tool Hub": "工具中心",
+  "Skills Hub": "技能中心",
+  "Open HQ in Browser": "在浏览器中打开总部",
   "About {name}": "关于 {name}",
   "Check for Updates…": "检查更新…",
   "Computer Access…": "电脑访问权限…",

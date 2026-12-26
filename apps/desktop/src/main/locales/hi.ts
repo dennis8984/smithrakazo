@@ -1,4 +1,9 @@
 export const HI_MESSAGES: Record<string, string> = {
+  Advanced: "उन्नत",
+  "Organization HQ": "संगठन मुख्यालय",
+  "Tool Hub": "टूल हब",
+  "Skills Hub": "स्किल्स हब",
+  "Open HQ in Browser": "मुख्यालय ब्राउज़र में खोलें",
   "About {name}": "{name} के बारे में",
   "Check for Updates…": "अपडेट देखें…",
   "Computer Access…": "कंप्यूटर एक्सेस…",

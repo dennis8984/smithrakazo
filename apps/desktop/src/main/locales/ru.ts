@@ -1,4 +1,9 @@
 export const RU_MESSAGES: Record<string, string> = {
+  Advanced: "Дополнительно",
+  "Organization HQ": "Штаб организации",
+  "Tool Hub": "Центр инструментов",
+  "Skills Hub": "Центр навыков",
+  "Open HQ in Browser": "Открыть штаб в браузере",
   "About {name}": "О программе {name}",
   "Check for Updates…": "Проверить обновления…",
   "Computer Access…": "Доступ к компьютеру…",
