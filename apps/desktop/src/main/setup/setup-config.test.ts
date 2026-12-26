@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  cloudOrigin,
   DEFAULT_LOCAL_WEB_URL,
   desktopStackImageTag,
   isSmithHealth,
@@ -19,6 +20,11 @@ import {
   servesBundledRenderer,
   sessionPartitionForServerUrl,
 } from "./setup-config.js";
+
+// The hosted URL is inlined at build time; give the module one before it loads.
+vi.hoisted(() => {
+  process.env.SMITH_CLOUD_URL = "https://cloud.smith.example";
+});
 
 describe("server address normalization", () => {
   it("assumes http locally and https for a bare public host", () => {
@@ -333,5 +339,36 @@ describe("probe failures", () => {
     ["something else entirely", "Could not reach that address."],
   ])("explains %s", (message, expected) => {
     expect(probeFailureMessage(new Error(message))).toBe(expected);
+  });
+});
+
+describe("Smith Cloud address", () => {
+  it("accepts only a bare https origin", () => {
+    expect(cloudOrigin(" https://Cloud.Smith.ph ")).toBe("https://cloud.smith.ph");
+    expect(cloudOrigin("https://cloud.smith.ph:8443")).toBe("https://cloud.smith.ph:8443");
+    expect(cloudOrigin("")).toBe("");
+    expect(cloudOrigin(undefined)).toBe("");
+    expect(cloudOrigin("http://cloud.smith.ph")).toBe("");
+    expect(cloudOrigin("https://cloud.smith.ph/app")).toBe("");
+  });
+
+  it("opens setup on a first launch when the build has no hosted server", async () => {
+    vi.stubEnv("SMITH_CLOUD_URL", "");
+    vi.resetModules();
+    try {
+      const config = await import("./setup-config.js");
+      expect(config.RAKAZO_CLOUD_URL).toBe("");
+      expect(config.resolveStartupTarget({})).toEqual({ kind: "setup" });
+      expect(config.resolveStartupTarget({ envUrl: "https://smith.example.com" })).toMatchObject({
+        source: "env",
+      });
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
+
+  it("never falls back to upstream Rakazo's hosted service", () => {
+    expect(RAKAZO_CLOUD_URL).not.toContain("rakazo.com");
   });
 });

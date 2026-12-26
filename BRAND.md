@@ -5,7 +5,8 @@ This `smith/main` line displays the product as **Smith**.
 ## What changed
 
 - User-facing copy: `Rakazo` → `Smith` (UI, i18n `msgstr`/`msgid` brand phrases, desktop `productName`, PWA name, auth `appName` / passkey `rpName`).
-- Desktop protocol scheme label uses `smith` (appId remains `dev.rakazo.desktop` for update continuity until a signed Smith desktop build ships).
+- Desktop protocol scheme label uses `smith`. Desktop `appId` is **`ph.smith.desktop`** (owner, 2026-12-26), chosen before the first signed Smith release so updates never need to cross ids.
+- Desktop "Smith Cloud" comes from `SMITH_CLOUD_URL` at build time (bare https origin). Unset, the setup screen hides it and a first launch opens setup; the app never uses upstream's `app.rakazo.com`.
 
 ## What did **not** change (on purpose)
 
