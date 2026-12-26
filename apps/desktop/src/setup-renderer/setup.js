@@ -104,7 +104,8 @@
 
   function selectedMode() {
     const checked = form.querySelector('input[name="mode"]:checked');
-    return checked === null ? "cloud" : checked.value;
+    if (checked !== null) return checked.value;
+    return cloudUrl === "" ? "existing" : "cloud";
   }
 
   function setStatus(message, tone, fromCheck = false) {
@@ -512,6 +513,14 @@
       if (state === null) throw new Error("Setup is not active");
       defaultLocalUrl = state.defaultLocalUrl;
       cloudUrl = state.cloudUrl;
+      // A build without a hosted Smith server offers only This computer and Existing instance.
+      if (cloudUrl === "") {
+        const cloudInput = document.getElementById("mode-cloud");
+        cloudInput.checked = false;
+        cloudInput.disabled = true;
+        cloudInput.closest("label").hidden = true;
+        document.getElementById("mode-existing").checked = true;
+      }
       if (state.saved !== null) {
         const savedCloud = state.saved.mode === "existing" && state.saved.serverUrl === cloudUrl;
         const mode = savedCloud ? "cloud" : state.saved.mode;

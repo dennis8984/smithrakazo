@@ -4,6 +4,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { RAKAZO_CLOUD_URL } from "../setup/setup-config.js";
 import { associatedPasskeyRpIds, PASSKEY_RP_ID, passkeyEntitlements } from "./passkeys.js";
 
+// The hosted URL is inlined at build time; give the module one before it loads.
+vi.hoisted(() => {
+  process.env.SMITH_CLOUD_URL = "https://cloud.smith.example";
+});
+
 const root = path.resolve(import.meta.dirname, "../../..");
 const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")) as {
   build: { appId: string; mac: { entitlements: string; entitlementsInherit: string } };
@@ -41,7 +46,7 @@ describe("passkeyEntitlements", () => {
     const plist = passkeyEntitlements(base, "ABCDE12345", pkg.build.appId);
     expect(plist.startsWith(base.slice(0, base.lastIndexOf("</dict>")).trimEnd())).toBe(true);
     expect(plist).toContain(
-      "<key>com.apple.application-identifier</key>\n    <string>ABCDE12345.dev.rakazo.desktop</string>",
+      "<key>com.apple.application-identifier</key>\n    <string>ABCDE12345.ph.smith.desktop</string>",
     );
     expect(plist).toContain(
       `<key>com.apple.developer.associated-domains</key>\n    <array>\n      <string>webcredentials:${PASSKEY_RP_ID}</string>\n    </array>\n  </dict>\n</plist>`,
@@ -107,4 +112,30 @@ describe("self-hosted passkey domain", () => {
       );
     },
   );
+});
+
+describe("build without a hosted server", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("claims no passkey domain and refuses to write entitlements", async () => {
+    vi.stubEnv("SMITH_CLOUD_URL", "");
+    vi.stubEnv("RAKAZO_PASSKEY_RP_ID", "");
+    vi.resetModules();
+    const passkeys = await import("./passkeys.js");
+    expect(passkeys.PASSKEY_RP_ID).toBe("");
+    expect(
+      passkeys.associatedPasskeyRpIds({
+        platform: "darwin",
+        packaged: true,
+        resourcesPath: "/Applications/Smith.app/Contents/Resources",
+        exists: () => true,
+      }),
+    ).toEqual([]);
+    expect(() => passkeys.passkeyEntitlements(base, "ABCDE12345", pkg.build.appId)).toThrow(
+      "RAKAZO_PASSKEY_RP_ID must be a domain name",
+    );
+  });
 });

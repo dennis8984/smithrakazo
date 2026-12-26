@@ -1,4 +1,9 @@
 export const TH_MESSAGES: Record<string, string> = {
+  Advanced: "ขั้นสูง",
+  "Organization HQ": "สำนักงานใหญ่ขององค์กร",
+  "Tool Hub": "ศูนย์รวมเครื่องมือ",
+  "Skills Hub": "ศูนย์รวมทักษะ",
+  "Open HQ in Browser": "เปิดสำนักงานใหญ่ในเบราว์เซอร์",
   "About {name}": "เกี่ยวกับ {name}",
   "Check for Updates…": "ตรวจสอบการอัปเดต…",
   "Computer Access…": "การเข้าถึงคอมพิวเตอร์…",

@@ -21,6 +21,8 @@ type DesktopSetupResult = Awaited<ReturnType<SmithSetup["save"]>>;
 
 const DEFAULT_LOCAL_URL = "http://127.0.0.1:6130";
 const CLOUD_URL = "https://cloud.smith.example";
+/** What the main process reports as the hosted URL; empty for a build without one. */
+let harnessCloudUrl = CLOUD_URL;
 const ENGLISH: SmithSetup["locale"] = { lang: "en", dir: "ltr", messages: {} };
 
 // The jsdom environment replaces the global URL, so resolve the sibling files via Node's.
@@ -139,7 +141,7 @@ function mount(saved: DesktopSetup | null, locale = ENGLISH, platform = "linux")
   new Function(setupScript)();
 
   const initState = stateCalls.shift();
-  initState?.resolve({ defaultLocalUrl: DEFAULT_LOCAL_URL, cloudUrl: CLOUD_URL, saved });
+  initState?.resolve({ defaultLocalUrl: DEFAULT_LOCAL_URL, cloudUrl: harnessCloudUrl, saved });
   return {
     nextCheck: () => {
       const call = checkCalls.shift();
@@ -153,7 +155,7 @@ function mount(saved: DesktopSetup | null, locale = ENGLISH, platform = "linux")
     resolveAppState: (next) =>
       stateCalls
         .shift()
-        ?.resolve({ defaultLocalUrl: DEFAULT_LOCAL_URL, cloudUrl: CLOUD_URL, saved: next }),
+        ?.resolve({ defaultLocalUrl: DEFAULT_LOCAL_URL, cloudUrl: harnessCloudUrl, saved: next }),
     resolveStackState: (state) => stackStateCalls.shift()?.resolve(state),
     rejectStackState: (reason) => stackStateCalls.shift()?.reject(reason),
     pushStackState: (state) => {
@@ -688,5 +690,21 @@ describe("setup", () => {
     await flush();
     expect(element("stack-phase").textContent).toBe(PL_MESSAGES["Downloading Smith…"]);
     expect(element("stack-detail").textContent).toBe("Pobrano 3 MB");
+  });
+});
+
+describe("build without Smith Cloud", () => {
+  it("hides the Cloud choice and starts on Existing instance", async () => {
+    harnessCloudUrl = "";
+    try {
+      await boot(null);
+      const cloud = element<HTMLInputElement>("mode-cloud");
+      expect(cloud.closest("label")?.hidden).toBe(true);
+      expect(cloud.disabled).toBe(true);
+      expect(cloud.checked).toBe(false);
+      expect(element<HTMLInputElement>("mode-existing").checked).toBe(true);
+    } finally {
+      harnessCloudUrl = CLOUD_URL;
+    }
   });
 });

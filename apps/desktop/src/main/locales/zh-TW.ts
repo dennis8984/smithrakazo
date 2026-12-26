@@ -1,4 +1,9 @@
 export const ZH_TW_MESSAGES: Record<string, string> = {
+  Advanced: "進階",
+  "Organization HQ": "組織總部",
+  "Tool Hub": "工具中心",
+  "Skills Hub": "技能中心",
+  "Open HQ in Browser": "在瀏覽器中開啟總部",
   "About {name}": "關於 {name}",
   "Check for Updates…": "檢查更新項目…",
   "Computer Access…": "電腦存取權…",

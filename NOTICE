@@ -1,3 +1,9 @@
+Smith is a modified version of Rakazo (https://github.com/elie222/rakazo),
+Copyright Rakazo contributors, used under the Apache License, Version 2.0 (see
+LICENSE). Smith changes the product name, branding, desktop app identity, hosted
+server address and published image locations; BRAND.md lists the changes.
+"Rakazo" is the upstream project's name and is not used to brand Smith.
+
 Rakazo includes third-party code under the notices below.
 
 Importing a Grok Bot (packages/core/src/agent-import/grok-bot.ts) adapts the

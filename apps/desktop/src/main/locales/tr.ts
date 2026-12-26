@@ -1,4 +1,9 @@
 export const TR_MESSAGES: Record<string, string> = {
+  Advanced: "Gelişmiş",
+  "Organization HQ": "Kuruluş Merkezi",
+  "Tool Hub": "Araç Merkezi",
+  "Skills Hub": "Beceri Merkezi",
+  "Open HQ in Browser": "Merkezi tarayıcıda aç",
   "About {name}": "{name} Hakkında",
   "Check for Updates…": "Güncellemeleri Denetle…",
   "Computer Access…": "Bilgisayar Erişimi…",

@@ -6,8 +6,18 @@ import { t } from "../i18n.js";
 
 /** Managed desktop origin; development keeps its usual web/API ports. */
 export const DEFAULT_LOCAL_WEB_URL = "http://127.0.0.1:45173";
-/** Hosted Smith; setup saves it as an `existing` server so it opens like any other. */
-export const RAKAZO_CLOUD_URL = "https://app.rakazo.com";
+/**
+ * Hosted Smith; setup saves it as an `existing` server so it opens like any other. Inlined at
+ * build time from `SMITH_CLOUD_URL` (scripts/build.mjs) and only accepted as a bare https origin.
+ * Empty when a build has no hosted server: a first launch then opens setup, which hides the
+ * Cloud choice. Upstream's https://app.rakazo.com is Rakazo's own service and is never used.
+ */
+export const RAKAZO_CLOUD_URL = cloudOrigin(process.env.SMITH_CLOUD_URL);
+
+export function cloudOrigin(value: string | undefined): string {
+  const trimmed = value?.trim() ?? "";
+  return /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(trimmed) ? trimmed.toLowerCase() : "";
+}
 export const PROBE_RESPONSE_LIMIT_BYTES = 64 * 1024;
 
 export const SETUP_FILE_NAME = "setup.json";
@@ -143,6 +153,7 @@ export function resolveStartupTarget(input: {
     if (saved !== null) return { kind: "app", url: saved.serverUrl, source: "saved" };
     return { kind: "setup" };
   }
+  if (RAKAZO_CLOUD_URL === "") return { kind: "setup" };
   return { kind: "app", url: RAKAZO_CLOUD_URL, source: "cloud" };
 }
 

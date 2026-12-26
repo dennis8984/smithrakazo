@@ -17,6 +17,8 @@ await build({
     "process.env.RAKAZO_DESKTOP_RELEASE": JSON.stringify(process.env.RAKAZO_DESKTOP_RELEASE ?? ""),
     // Self-hosted builds associated with their own passkey domain (see src/main/auth/passkeys.ts).
     "process.env.RAKAZO_PASSKEY_RP_ID": JSON.stringify(process.env.RAKAZO_PASSKEY_RP_ID ?? ""),
+    // Smith's hosted server for the setup screen's Cloud choice; empty hides it (setup-config.ts).
+    "process.env.SMITH_CLOUD_URL": JSON.stringify(process.env.SMITH_CLOUD_URL ?? ""),
   },
 });
 

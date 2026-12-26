@@ -1,4 +1,9 @@
 export const NL_MESSAGES: Record<string, string> = {
+  Advanced: "Geavanceerd",
+  "Organization HQ": "Organisatie-hoofdkwartier",
+  "Tool Hub": "Toolhub",
+  "Skills Hub": "Skillshub",
+  "Open HQ in Browser": "Hoofdkwartier openen in browser",
   "About {name}": "Over {name}",
   "Check for Updates…": "Zoek naar updates…",
   "Computer Access…": "Computertoegang…",

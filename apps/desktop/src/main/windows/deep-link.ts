@@ -24,7 +24,7 @@ export function parseDeepLink(raw: string): ParsedDeepLink | null {
   return { botId, search, hash };
 }
 
-/** Extracts the last valid `rakazo://` deep link from process/second-instance arguments. */
+/** Extracts the last valid `smith://` deep link from process/second-instance arguments. */
 export function extractDeepLinkFromArgv(argv: readonly string[]): ParsedDeepLink | null {
   for (let i = argv.length - 1; i >= 0; i--) {
     const arg = argv[i];
